@@ -28,5 +28,19 @@ async function walk(dir){
  }
 }
 await walk(output);
-await writeFile(join(output,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/\n  Cache-Control: no-cache\n\n/index.html\n  Cache-Control: no-cache\n');
+const csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://lufigftqdgksjvacpllq.supabase.co; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://lufigftqdgksjvacpllq.supabase.co wss://lufigftqdgksjvacpllq.supabase.co; media-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
+await writeFile(join(output,'_headers'),`/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: ${csp}
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+`);
 console.log(`Prepared ${target}: ${count} files in ${relative(root,output)}`);

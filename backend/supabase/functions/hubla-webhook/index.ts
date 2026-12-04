@@ -1,4 +1,5 @@
 import { configuredOffers, readEvent } from './event.ts';
+import { boundedJson, PayloadTooLarge } from '../request-body.ts';
 
 const inviteRedirect = 'https://app.sejamedcreate.com.br/?auth=invite';
 const respond = (status: number, code: string) =>
@@ -28,8 +29,8 @@ Deno.serve(async (request: Request) => {
   try { offers = configuredOffers(Deno.env.get('HUBLA_OFFERS')); }
   catch { return respond(503, 'billing_not_configured'); }
   let event;
-  try { event = readEvent(await request.json(), offers, seller); }
-  catch { return respond(422, 'invalid_event'); }
+  try { event = readEvent(await boundedJson(request, 262144), offers, seller); }
+  catch (error) { return error instanceof PayloadTooLarge ? respond(413, 'payload_too_large') : respond(422, 'invalid_event'); }
   if (!event) return respond(200, 'ignored');
 
   const headers = { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };

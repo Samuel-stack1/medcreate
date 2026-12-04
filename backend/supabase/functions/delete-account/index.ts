@@ -1,3 +1,4 @@
+import { boundedJson, PayloadTooLarge } from '../request-body.ts';
 const siteOrigin = "https://app.sejamedcreate.com.br";
 const allowedOrigins = new Set([siteOrigin, "https://studio-med-stickers.studiomed1231.chatgpt.site"]);
 
@@ -35,7 +36,9 @@ Deno.serve(async (request: Request) => {
     const user = await current.json();
     if (!user.id || !user.email || user.is_anonymous) return reply(403, "session_required");
 
-    const input = await request.json().catch(() => null);
+    let input;
+    try { input = await boundedJson(request, 4096); }
+    catch (error) { return reply(error instanceof PayloadTooLarge ? 413 : 400, error instanceof PayloadTooLarge ? 'payload_too_large' : 'confirmation_required'); }
     if (input?.confirm !== true || typeof input.password !== "string" || !input.password || input.password.length > 128) {
       return reply(400, "confirmation_required");
     }

@@ -62,6 +62,9 @@ function previewSource(value){
 
 function remoteMessage(error){
   const code=error?.code||'',msg=error?.message||'';
+  if(code==='account_rate_limit')return 'Muitas alterações em pouco tempo. Aguarde um minuto e tente novamente.';
+  if(msg==='account_quota_exceeded')return 'Você atingiu o limite de armazenamento ou de itens da sua conta. Exclua itens antigos para continuar.';
+  if(msg==='active_access_required')return 'Seu acesso não está ativo. Seus itens salvos continuam na sua conta.';
   if(code==='invalid_credentials'||/invalid login credentials/i.test(msg))return 'E-mail ou senha incorretos.';
   if(code==='email_not_confirmed'||/email not confirmed/i.test(msg))return 'Confirme seu e-mail antes de entrar. Você pode usar o link recebido abaixo.';
   if(code==='over_email_send_rate_limit'||/rate limit/i.test(msg))return 'Aguarde um pouco antes de pedir outro e-mail.';
