@@ -1,0 +1,11 @@
+/* Neutral collection covers until the photography is selected. */
+.collection-cover.collection-cover-plain{background:#fff;border:1px solid #3b0a1014;box-shadow:none}
+.collection-cover-plain .collection-open{background:#fff}
+.collection-cover-plain .cover-copy{inset:0;transform:none;padding:44px 16px 24px;display:flex;align-items:center;justify-content:center;text-align:center}
+.collection-cover-plain .cover-copy:after{display:none}
+.collection-cover-plain .cover-title{display:block;color:#3b0a10;font-family:var(--sans);font-size:clamp(15px,1.5vw,22px);font-weight:500;line-height:1.3;letter-spacing:-.02em;text-shadow:none;overflow-wrap:break-word;hyphens:auto}
+.collection-cover-plain .collection-favorite{color:#3b0a10;background:transparent;border-color:transparent}
+.collection-cover-plain .collection-favorite:hover{background:#ede3d6}
+.collection-cover-plain .collection-favorite.selected{color:#fff;background:#3b0a10}
+.collection-cover-plain .collection-open:focus-visible,.collection-cover-plain .collection-favorite:focus-visible{outline:2px solid #3b0a10;outline-offset:-5px}
+@media(max-width:760px){.collection-cover-plain .cover-copy{inset:0;padding:38px 12px 22px}.collection-cover-plain .cover-title{font-size:16px;line-height:1.3;letter-spacing:-.02em}}
