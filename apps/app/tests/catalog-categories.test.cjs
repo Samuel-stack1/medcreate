@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(path.join(__dirname,'../dist/catalog-client.js'),'utf8');
+const fn=source.slice(source.indexOf('function catalogVisibleSlugs('),source.indexOf('async function catalogFetchAll('));
+const ctx={Set};vm.createContext(ctx);vm.runInContext(fn,ctx);
+const rows=[['1','procedimentos','published'],['2','plantao','published'],['3','odonto','published'],['4','harmonizacao','archived'],['5','teste','published'],['6','privada','draft']].map(([id,slug,status])=>({id,slug,status}));
+const stickers=[{id:'published',status:'published'},{id:'draft',status:'draft'}];
+const links=[['1','published'],['2','draft'],['3','published'],['4','published'],['5','deleted'],['6','published']].map(([collection_id,sticker_id])=>({collection_id,sticker_id}));
+assert.deepEqual([...ctx.catalogVisibleSlugs(rows,stickers,links)],['procedimentos']);
+assert.equal(ctx.catalogVisibleSlugs(rows,[],links).size,0);
+console.log('PASS: hides empty, draft-only, archived, removed and dangling categories; keeps populated published categories.');

@@ -137,6 +137,7 @@ filtered=function(){return stickers.filter(s=>(filter==='Todos'||s.categories.in
 card=function(s,i=0){return `<article class="sticker-card" style="--card-delay:${Math.min(i,8)*35}ms"><button class="sticker-art" data-detail="${safe(s.id)}" aria-label="Ampliar ${safe(s.title)}">${svg(s)}<span class="preview-hint">Ampliar ↗</span></button><button class="favorite ${favorites.includes(s.id)?'selected':''}" data-fav="${safe(s.id)}" aria-label="${favorites.includes(s.id)?'Remover dos':'Adicionar aos'} favoritos" aria-pressed="${favorites.includes(s.id)}">${icon('heart')}</button><div class="card-info"><button class="copy-small" data-copy="${safe(s.id)}" aria-label="Copiar ${safe(s.title)}">${icon('copy')}<span>Copiar</span></button><button class="sticker-tone-open" data-detail="${safe(s.id)}" aria-label="Alterar cor de ${safe(s.title)}">${icon('palette')}<span>Cor</span></button></div></article>`;};
 function catalogNotice(){return `<div class="catalog-notice" role="status">${catalogState.loading?'<span class="catalog-spinner" aria-hidden="true"></span>Carregando seu catálogo…':catalogState.error?`${safe(catalogState.error)} <button data-catalog-retry>Tentar novamente</button>`:!stickers.length?'As primeiras coleções estão sendo preparadas. Em breve, seus stickers estarão aqui.':''}</div>`;}
 render=function(p){
+  if(p==='colecao/harmonizacao'){p='colecao/procedimentos';history.replaceState(null,'',location.pathname+location.search+'#'+p);}
   if(page==='teleprompter'&&(p!=='teleprompter'||catalogState.loading||(!catalogState.admin&&!catalogState.access)))tpLeave();
   if(catalogState.loading){
     page=p||'acesso';document.body.dataset.gate='checking';document.body.dataset.view='acesso';$('#nav').innerHTML='';
@@ -228,6 +229,11 @@ async function downloadCatalogSticker(button){
     button.disabled=false;button.removeAttribute('aria-busy');
   }
 }
+function catalogVisibleSlugs(collectionRows,stickerRows,memberships){
+  const published=new Set(stickerRows.filter(s=>s.status==='published').map(s=>s.id));
+  const populated=new Set(memberships.filter(link=>published.has(link.sticker_id)).map(link=>link.collection_id));
+  return new Set(collectionRows.filter(c=>c.status==='published'&&populated.has(c.id)&&!['odonto','odontologia','harmonizacao'].includes(c.slug)).map(c=>c.slug));
+}
 async function catalogFetchAll(makePage,pageSize=500){
   const data=[];
   for(let from=0;;from+=pageSize){
@@ -274,9 +280,12 @@ async function refreshCatalog(){
     catalogState.collections=cs.data;catalogState.rows=ss.data;
     // Keep the approved photographic covers. No private metadata is shipped in HTML.
     restoreCollectionCovers();
-    for(const c of cs.data){if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.slug))continue;let local=collections.find(x=>x.slug===c.slug);if(!local){const cover=typeof c.cover_path==='string'&&/^[a-zA-Z0-9_/-]+\.png$/.test(c.cover_path)?catalogClient.storage.from('collection-covers').getPublicUrl(c.cover_path).data.publicUrl:'assets/user-toxina-v1.jpg';local={slug:c.slug,name:c.title,desc:c.description||'Detalhes para os seus stories.',family:['natal','verao','rotina'].includes(c.slug)?'Seu dia':'Especialidades',image:cover,alt:c.title,position:'50% 45%'};collections.push(local);}local.name=c.title;local.dbId=c.id;local.dbStatus=c.status;}
+    for(const c of cs.data){if(c.status!=='published'||['odonto','odontologia','harmonizacao'].includes(c.slug))continue;if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.slug))continue;let local=collections.find(x=>x.slug===c.slug);if(!local){const cover=typeof c.cover_path==='string'&&/^[a-zA-Z0-9_/-]+\.png$/.test(c.cover_path)?catalogClient.storage.from('collection-covers').getPublicUrl(c.cover_path).data.publicUrl:'assets/user-toxina-v1.jpg';local={slug:c.slug,name:c.title,desc:c.description||'Detalhes para os seus stories.',family:['natal','verao','rotina'].includes(c.slug)?'Seu dia':'Especialidades',image:cover,alt:c.title,position:'50% 45%'};collections.push(local);}local.name=c.title;local.dbId=c.id;local.dbStatus=c.status;}
+    const visibleSlugs=catalogVisibleSlugs(cs.data,ss.data,links.data);
+    collections.splice(0,collections.length,...collections.filter(c=>visibleSlugs.has(c.slug)));
+    categories.splice(0,categories.length,...collections.map(c=>[c.name,'spark']));
     const remote=await Promise.all(ss.data.map(async(s,i)=>{
-      const memberIds=links.data.filter(l=>l.sticker_id===s.id).map(l=>l.collection_id);const cats=cs.data.filter(c=>memberIds.includes(c.id));let previewUrl='';
+      const memberIds=links.data.filter(l=>l.sticker_id===s.id).map(l=>l.collection_id);const cats=cs.data.filter(c=>memberIds.includes(c.id)&&c.status==='published');let previewUrl='';
       try{previewUrl=s.status==='draft'?await signedAsset(s.preview_path):catalogClient.storage.from('sticker-previews').getPublicUrl(s.preview_path).data.publicUrl;}catch{}
       return {...s,source_filename:filenames.get(s.id)||'',remote:true,sortKey:ss.data.length-i,previewUrl,categoryIds:memberIds,categories:cats.map(c=>c.title),cat:cats[0]?.title||'MEDCREATE',tag:i<12?'Novidades':''};
     }));
