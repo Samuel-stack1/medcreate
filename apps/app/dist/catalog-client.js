@@ -228,6 +228,16 @@ async function downloadCatalogSticker(button){
     button.disabled=false;button.removeAttribute('aria-busy');
   }
 }
+async function catalogFetchAll(makePage,pageSize=500){
+  const data=[];
+  for(let from=0;;from+=pageSize){
+    const result=await makePage(from,from+pageSize-1);
+    if(result.error)return {data:null,error:result.error};
+    if(!Array.isArray(result.data))return {data:null,error:new Error('Invalid catalog response')};
+    data.push(...result.data);
+    if(result.data.length<pageSize)return {data,error:null};
+  }
+}
 async function refreshCatalog(){
   const request=++catalogState.request;catalogState.loading=true;if(catalogState.user)catalogState.error='';catalogState.unavailable=false;render(page);
   try{
@@ -252,10 +262,10 @@ async function refreshCatalog(){
     }
     const [cs,ss,links,fs,files]=await Promise.all([
       catalogClient.from('collections').select('id,slug,title,description,cover_path,status').order('sort_order'),
-      catalogClient.from('stickers').select('id,title,tags,original_path,preview_path,width_px,height_px,status,updated_at').order('created_at',{ascending:false}).limit(1000),
-      catalogClient.from('collection_stickers').select('sticker_id,collection_id').limit(10000),
-      catalogClient.from('sticker_favorites').select('sticker_id').eq('user_id',session.user.id),
-      catalogState.admin?catalogClient.rpc('catalog_admin_filenames'):Promise.resolve({data:[]})
+      catalogFetchAll((from,to)=>catalogClient.from('stickers').select('id,title,tags,original_path,preview_path,width_px,height_px,status,updated_at').order('created_at',{ascending:false}).order('id').range(from,to)),
+      catalogFetchAll((from,to)=>catalogClient.from('collection_stickers').select('sticker_id,collection_id').order('collection_id').order('sticker_id').range(from,to)),
+      catalogFetchAll((from,to)=>catalogClient.from('sticker_favorites').select('sticker_id').eq('user_id',session.user.id).order('sticker_id').range(from,to)),
+      catalogState.admin?catalogFetchAll((from,to)=>catalogClient.rpc('catalog_admin_filenames').order('id').range(from,to)):Promise.resolve({data:[]})
     ]);
     for(const r of [cs,ss,links,fs])if(r.error)throw r.error;
     if(files.error&&files.error.code!=='PGRST202')throw files.error;
