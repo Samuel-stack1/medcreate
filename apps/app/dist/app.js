@@ -6,7 +6,7 @@ icons.chevronright='<path d="m9 5 7 7-7 7"/>';
 icons.calendar='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18m-12 4h2m3 0h2"/>';
 icons.refresh='<path d="M20 7v5h-5M4 17v-5h5M5 8a7 7 0 0 1 12-3l3 3M4 16l3 3a7 7 0 0 0 12-3"/>';
 icons.folder='<path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>';
-icons.syringe='<path d="m18 2 4 4m-5 3 3-3M19 9l-8 8-4-4 8-8M7 13l-3 7 7-3M3 21l1-1M9 11l4 4"/>';
+icons.syringe='<g transform="rotate(45 12 12)"><path d="M9 2h6m-3 0v5M7 7h10"/><rect x="9" y="7" width="6" height="9" rx="1"/><path d="M11 16v3h2v-3m-1 3v3M9 10h2m-2 3h2"/></g>';
 icons.instagram='<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>';
 icons.stethoscope='<path d="M5 3v5a5 5 0 0 0 10 0V3M5 3h2m6 0h2m-5 10v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="3"/>';
 const menu=[['inicio','home','Início'],['catalogo','folder','Stickers'],['criar','syringe','Criar'],['planejar','calendar','Agenda'],['perfil','user','Perfil']];
