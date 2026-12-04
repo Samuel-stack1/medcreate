@@ -9,7 +9,7 @@ icons.folder='<path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2
 icons.syringe='<path d="m18 2 4 4m-5 3 3-3M19 9l-8 8-4-4 8-8M7 13l-3 7 7-3M3 21l1-1M9 11l4 4"/>';
 icons.instagram='<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>';
 icons.stethoscope='<path d="M5 3v5a5 5 0 0 0 10 0V3M5 3h2m6 0h2m-5 10v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="3"/>';
-const menu=[['inicio','home','Início'],['catalogo','folder','Stickers'],['criar','pen','Criar'],['planejar','calendar','Agenda'],['perfil','user','Perfil']];
+const menu=[['inicio','home','Início'],['catalogo','folder','Stickers'],['criar','syringe','Criar'],['planejar','calendar','Agenda'],['perfil','user','Perfil']];
 icons.user='<circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/>';
 const categories=[['Rotina médica','bag'],['Plantão','pulse'],['Bom dia','sun'],['Consultório','coffee'],['Odontologia','tooth'],['Autocuidado','spark']];
 const stickers=[
