@@ -1,6 +1,6 @@
 import { configuredOffers, readEvent } from './event.ts';
 
-const inviteRedirect = 'https://studio-med-stickers.studiomed1231.chatgpt.site/?auth=invite';
+const inviteRedirect = 'https://app.sejamedcreate.com.br/?auth=invite';
 const respond = (status: number, code: string) =>
   Response.json({ code }, { status, headers: { 'Cache-Control': 'no-store' } });
 async function tokenMatches(value: string, secret: string) {

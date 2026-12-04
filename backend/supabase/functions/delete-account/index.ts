@@ -1,9 +1,10 @@
-const siteOrigin = "https://studio-med-stickers.studiomed1231.chatgpt.site";
+const siteOrigin = "https://app.sejamedcreate.com.br";
+const allowedOrigins = new Set([siteOrigin, "https://studio-med-stickers.studiomed1231.chatgpt.site"]);
 
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get("origin");
   const headers = {
-    "Access-Control-Allow-Origin": siteOrigin,
+    "Access-Control-Allow-Origin": origin && allowedOrigins.has(origin) ? origin : siteOrigin,
     "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Cache-Control": "no-store",
@@ -11,7 +12,7 @@ Deno.serve(async (request: Request) => {
   };
   const reply = (status: number, code: string) => Response.json({ code }, { status, headers });
 
-  if (origin && origin !== siteOrigin) return reply(403, "origin_not_allowed");
+  if (origin && !allowedOrigins.has(origin)) return reply(403, "origin_not_allowed");
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (request.method !== "POST") return reply(405, "method_not_allowed");
 

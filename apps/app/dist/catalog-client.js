@@ -18,7 +18,7 @@ const callbackError=callbackHash.has('error')?callbackHash:callbackUrl.searchPar
 let authFormBusy=false;
 function authRedirect(type){
   // Email links open in the browser. A local Capacitor origin cannot receive them.
-  const origin=window.MedNative?.enabled?'https://studio-med-stickers.studiomed1231.chatgpt.site':location.origin;
+  const origin=window.MedNative?.enabled?'https://app.sejamedcreate.com.br':location.origin;
   return new URL('/?auth='+encodeURIComponent(type),origin).href;
 }
 function recoverySessionId(session){
