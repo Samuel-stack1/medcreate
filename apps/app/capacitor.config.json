@@ -1,0 +1,13 @@
+{
+  "appId": "app.medcreate.mobile",
+  "appName": "MEDCREATE",
+  "webDir": ".native-web",
+  "backgroundColor": "#3B0A10",
+  "ios": {"contentInset": "never", "scrollEnabled": true, "backgroundColor": "#3B0A10"},
+  "android": {"backgroundColor": "#3B0A10", "allowMixedContent": false},
+  "plugins": {
+    "Keyboard": {"resize": "native", "style": "DARK", "resizeOnFullScreen": true},
+    "Media": {"androidGalleryMode": false},
+    "LocalNotifications": {"smallIcon": "ic_stat_medcreate", "iconColor": "#3B0A10"}
+  }
+}

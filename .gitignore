@@ -1,0 +1,17 @@
+node_modules/
+.cloudflare/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.mobileprovision
+.DS_Store
+**/.native-web/
+**/.gradle/
+**/local.properties
+**/build/
+**/Pods/
+**/xcuserdata/

@@ -1,0 +1,21 @@
+{
+  "project_id": "lufigftqdgksjvacpllq",
+  "organization_id": "srlpyufbdbiuqcpmpapg",
+  "name": "Studio Med",
+  "region": "sa-east-1",
+  "api_url": "https://lufigftqdgksjvacpllq.supabase.co",
+  "dashboard_url": "https://supabase.com/dashboard/project/lufigftqdgksjvacpllq",
+  "migration": "20261103212024_studio_med_catalog_foundation",
+  "frontend_connected": true,
+  "administrator_assigned": true,
+  "stickers_imported": 93,
+  "collections_created": 9,
+  "import_batch": "lote-01",
+  "administrator_email_reserved": true,
+  "private_storage_objects": 282,
+  "sticker_83_corrected": true,
+  "catalog_published": true,
+  "published_stickers": 93,
+  "published_collections": 9,
+  "public_previews": 93
+}

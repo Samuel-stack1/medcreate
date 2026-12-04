@@ -1,0 +1,32 @@
+MEDCREATE — VSL para gravação, versão de revisão
+Duração sugerida: 75–90 segundos. Apresentadora: pessoa real da marca. Gravar olhando para a câmera e intercalar com captura real do app. Sem pacientes, resultados clínicos, depoimentos ou métricas inventadas.
+
+0–12 s · Gancho, câmera na apresentadora
+“Você termina um atendimento, pensa num Story e fala: depois eu posto. A foto fica no celular. A ideia também. E, quando sobra um intervalo, você ainda precisa decidir o texto, a arte e o que gravar.”
+
+12–25 s · Apresentação, com a tela do catálogo
+“Foi para ajudar nessa parte da rotina que a gente criou o MEDCREATE: um espaço para quem trabalha na saúde e quer criar conteúdo com a própria identidade. Aqui você encontra stickers para diferentes momentos e áreas da sua rotina.”
+
+25–45 s · Prova em tela, uma ação por corte
+“Escolha a figurinha, ajuste a cor e use no seu Story. Quer uma frase sua? Escreva e escolha a fonte. Para montar uma sequência, coloque as suas fotos e os stickers em cada página. A criação continua sendo sua.”
+Mostrar: coleção e escolha real; troca de cor; frase no editor; sequência manual. Não usar a demo da landing como se fosse uma gravação real do aplicativo.
+
+45–60 s · Mostrar agenda e teleprompter
+“As ideias que vêm depois também têm lugar: escreva o roteiro na agenda e escolha quando postar. E, se você quer aparecer falando, o teleprompter deixa o texto perto da câmera para acompanhar sua gravação.”
+
+60–78 s · Oferta, somente após abertura de vendas e teste da integração
+“Você pode entrar no mensal, por 50 reais, ou escolher o anual, por 190 reais no total. Os dois têm os mesmos recursos. O anual equivale a cerca de 15 reais e 83 centavos por mês, mas é cobrado a cada ano, sem parcelamento nesta oferta.”
+
+78–90 s · Chamada, apresentadora
+“Conheça os planos aqui na página e escolha o ritmo que combina com você. Sua próxima ideia merece virar um Story. MEDCREATE: pra quem cuida e pra quem cria.”
+
+VERSÃO ANTES DA ABERTURA
+Substituir o trecho de oferta por: “As assinaturas abrem em breve. Os planos e as ferramentas já estão apresentados aqui na página para você conhecer.” Não dizer “compre agora” ou prometer envio automático de acesso enquanto a integração não estiver validada.
+
+CAPTAÇÃO E EDIÇÃO
+- Gravar com áudio limpo, luz de frente e fundo real da marca. Planejar enquadramento seguro para corte vertical e horizontal.
+- Cortes curtos nas demonstrações; manter legíveis os toques e os resultados. Não acelerar até tornar a ação incompreensível.
+- Legendas em português, contraste alto, sem cobrir controles do app.
+- Não prometer aumento de alcance, vendas, pacientes ou tempo de criação garantido.
+- Exportar MP4 H.264 com áudio AAC; preparar legendas WebVTT e imagem de capa. Não usar autoplay com som.
+- Após aprovação, preencher dist/video-config.js com o arquivo real e as legendas. O bloco só aparece quando há vídeo configurado. Atualizar FAQ e chamadas de venda conforme o estado real da abertura.

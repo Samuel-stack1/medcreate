@@ -1,0 +1,23 @@
+/* Five main destinations; related tools stay within their own area. */
+.area-navigation{display:flex;align-items:stretch;gap:8px;max-width:1220px;margin:0 auto 28px;border-bottom:1px solid #ede3d633;padding:0}
+.area-navigation button{flex:1;min-width:0;min-height:48px;max-width:220px;padding:12px 10px;border:0;border-bottom:2px solid transparent;background:none;color:#cdb6ad;font:400 14px/1.4 var(--sans);text-align:center}
+.area-navigation button[aria-current="page"]{border-bottom-color:#ede3d6;color:#ede3d6;font-weight:500}
+.area-navigation button:hover{color:#ede3d6;background:#ede3d607}
+.area-navigation button:focus-visible{outline:2px solid #d5b8a0;outline-offset:-4px}
+.profile-utilities{margin-top:26px;padding-top:22px;border-top:1px solid #ede3d633}
+.profile-utilities>button,.profile-utilities summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;width:100%;padding:12px 0;border:0;border-bottom:1px solid #ede3d626;background:none;color:#ede3d6;font:400 13px/1.6 var(--sans);text-align:left;cursor:pointer;list-style:none}
+.profile-utilities summary::-webkit-details-marker{display:none}
+.profile-utilities summary:after{content:'';width:7px;height:7px;border-bottom:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);margin-right:5px;flex-shrink:0}
+.profile-utilities details[open] summary:after{transform:rotate(225deg)}
+.profile-utilities p{font-size:13px;line-height:1.75;color:#d8c4b6;margin:14px 0}
+.profile-utilities svg{width:17px;height:17px;flex-shrink:0}
+.profile-utilities :is(button,summary):focus-visible{outline:2px solid #d5b8a0;outline-offset:3px}
+@media(max-width:760px){
+ .sidebar #nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;justify-content:stretch;width:100%;padding:0;overflow:visible;scroll-snap-type:none}
+ .sidebar #nav .nav-label{display:none}
+ .sidebar #nav .nav-button{order:0;display:flex;flex:initial;min-width:0;width:100%;max-width:100%;min-height:64px;padding:9px 1px 7px;gap:6px}
+ .sidebar #nav .nav-button .nav-mobile-label{font-size:10px;white-space:nowrap;letter-spacing:0}
+ .sidebar #nav .nav-button svg{width:21px;height:21px}
+ .area-navigation{gap:0;margin-bottom:24px}
+ .area-navigation button{max-width:none;padding:11px 4px;font-size:12px}
+}

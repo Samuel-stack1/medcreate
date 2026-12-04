@@ -1,0 +1,32 @@
+import {cp,mkdir,readFile,readdir,writeFile,stat} from 'node:fs/promises';
+import {resolve,join,relative} from 'node:path';
+
+const target=process.argv[2];
+if(!['app','landing','site'].includes(target))throw new Error('Use: node scripts/build-pages.mjs app|landing|site');
+const root=resolve(import.meta.dirname,'..');
+const source=join(root,'apps',target,'dist');
+const output=join(root,'.cloudflare',target);
+await mkdir(output,{recursive:true});
+await cp(source,output,{recursive:true});
+const origins={
+ 'https://studio-med-stickers.studiomed1231.chatgpt.site':'https://app.sejamedcreate.com.br',
+ 'https://studio-med-apresentacao.studiomed1231.chatgpt.site':'https://site.sejamedcreate.com.br',
+ 'https://medcreate-assinatura.studiomed1231.chatgpt.site':'https://sejamedcreate.com.br',
+};
+let count=0;
+async function walk(dir){
+ for(const entry of await readdir(dir,{withFileTypes:true})){
+  const file=join(dir,entry.name);
+  if(entry.isDirectory()){await walk(file);continue;}
+  if((await stat(file)).size>25*1024*1024)throw new Error('Cloudflare Pages asset exceeds 25 MiB: '+relative(root,file));
+  if(/\.(html|css|js|json|svg|webmanifest)$/.test(entry.name)){
+   let text=await readFile(file,'utf8');
+   for(const [oldOrigin,newOrigin] of Object.entries(origins))text=text.replaceAll(oldOrigin,newOrigin);
+   await writeFile(file,text);
+  }
+  count++;
+ }
+}
+await walk(output);
+await writeFile(join(output,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/\n  Cache-Control: no-cache\n\n/index.html\n  Cache-Control: no-cache\n');
+console.log(`Prepared ${target}: ${count} files in ${relative(root,output)}`);

@@ -1,0 +1,30 @@
+/* Paleta da referência. Fotografias, tipografia e composição das capas preservadas. */
+:root{--red:var(--brand-wine);--brand-accent:#C9A997}
+body{background:var(--brand-wine)}
+.sidebar{background:linear-gradient(155deg,#391015 0%,#3C1116 55%,#351014 100%);border-right-color:#5A1F26}
+.sidebar .nav-button{color:#C8BCB0}
+.sidebar .nav-button:hover{background:#522026;color:var(--brand-cream)}
+.sidebar .nav-button.active{background:#602028;color:var(--brand-cream);box-shadow:inset 3px 0 0 #C9A997}
+.brand .brand-dot,.header-wordmark .brand-dot,.brand-dot{color:#C9A997}
+.sidebar .profile{border-top-color:#673044}
+.sidebar .profile .avatar{background:#7c2b45;border-color:#8c3c56;color:var(--brand-cream)}
+.sidebar .profile small,.sidebar-bottom .text-link{color:#C0B4A8}
+header{background:var(--brand-wine);border-bottom-color:#582027;color:#CEC2B6}
+header>.avatar{background:#6d263e;border-color:#85354f;color:var(--brand-cream)}
+body[data-view="catalogo"] .shell,body[data-view="categorias"] .shell{background:radial-gradient(ellipse at 4% 0%,var(--brand-wine) 0%,var(--brand-wine) 52%,var(--brand-wine) 100%)}
+.catalog-bar .collection-search{background:#3C141938;border-color:#672139}
+.catalog-bar .collection-search input{color:#FBEFE3}
+.catalog-bar .collection-search input::placeholder,.catalog-bar .collection-search svg{color:#C7BBAF}
+.catalog-bar .collection-search:focus-within{border-color:#C9A997}
+.collection-favorite.selected{background:var(--brand-cream);color:#912e49}
+.collection-favorite.selected svg{fill:#912e49}
+body[data-view="catalogo"] footer,body[data-view="categorias"] footer{color:#9D9185}
+@media(max-width:760px){
+ .sidebar{background:linear-gradient(110deg,#3A1015,#310D11);border-top-color:#5A2128}
+ .sidebar nav .nav-button{color:#B2A69A}
+ .sidebar nav .nav-button:hover{background:transparent;color:#FBEFE3}
+ .sidebar nav .nav-button.active{background:transparent;color:var(--brand-cream);box-shadow:inset 0 2px 0 #C9A997}
+ .sidebar nav .nav-button.active svg{stroke:#C9A997}
+ header,body[data-view="catalogo"] .shell>header,body[data-view="categorias"] .shell>header{background:#350F14;border-bottom-color:#522026}
+ header>.avatar{background:#73273f;border-color:#8b3651}
+}

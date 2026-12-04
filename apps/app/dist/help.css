@@ -1,0 +1,40 @@
+/* Both signed-in and public help use the same dark surface. */
+body[data-view="ajuda"] .shell{background:#3b0a10;min-height:100svh;color:#ede3d6}
+body[data-view="ajuda"] #main{background:transparent}
+body[data-view="ajuda"] .shell>footer{border-color:#ede3d633;color:#d5b8a0}
+.help-page{max-width:1040px;margin:0 auto;color:#ede3d6;padding:8px 0 32px}
+.help-page .help-back{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0;border:0;background:none;color:#d5b8a0;font:400 14px var(--sans)}
+.help-back svg{width:18px;height:18px}
+.help-page .help-intro{display:block;position:static;height:auto;padding:0;margin:25px 0 28px;background:none;border:0}
+.help-intro h1{font:400 clamp(32px,4vw,46px)/1.15 var(--serif);letter-spacing:-.025em;margin:0 0 12px;color:#ede3d6}
+.help-intro p{font:400 15px/1.7 var(--sans);color:#d5b8a0;margin:0}
+.help-search{display:flex;align-items:center;gap:12px;padding:0 17px;margin:0 0 32px;background:#ede3d6;border-radius:10px;color:#3b0a10;max-width:720px}
+.help-search svg{width:20px;height:20px;flex-shrink:0}
+.help-search input{width:100%;min-width:0;min-height:54px;border:0;outline:none;background:none;font:400 16px var(--sans);color:#3b0a10}
+.help-search input::placeholder{color:#6f4c50;opacity:1}
+.help-search:focus-within{outline:2px solid #d5b8a0;outline-offset:4px}
+.help-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:48px;align-items:start}
+.help-topics{display:flex;flex-direction:column;gap:4px}
+.help-topics button{min-height:44px;padding:10px 12px;background:none;border:1px solid transparent;border-radius:7px;font:400 14px/1.5 var(--sans);color:#d5b8a0;text-align:left}
+.help-topics button[aria-pressed="true"]{color:#ede3d6;background:#ede3d610;border-color:#ede3d638}
+.help-results{font:400 13px/1.6 var(--sans);color:#d5b8a0;margin:0 0 16px}
+.help-results:empty{display:none}
+.help-group{margin-bottom:34px}
+.help-group h2{font:500 17px/1.5 var(--sans);margin:0 0 12px;color:#d5b8a0}
+.help-question{border-bottom:1px solid #ede3d62b}
+.help-question summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:62px;padding:17px 0;cursor:pointer;list-style:none;font:400 16px/1.6 var(--sans);color:#ede3d6}
+.help-question summary::-webkit-details-marker{display:none}
+.help-question summary span{width:10px;height:10px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);flex-shrink:0;margin-right:4px;transition:transform .15s ease-out}
+.help-question[open] summary span{transform:rotate(225deg)}
+.help-answer{padding:0 24px 20px 0}
+.help-answer p,.help-safety p,.help-empty p{font:400 15px/1.85 var(--sans);color:#d8c4b6;margin:0;max-width:68ch;overflow-wrap:anywhere}
+.help-page .help-action,.help-empty button{min-height:44px;padding:10px 0 4px;border:0;background:none;color:#ede3d6;font:500 14px/1.5 var(--sans);text-decoration:underline;text-underline-offset:5px}
+.help-safety{border-top:1px solid #ede3d638;padding-top:24px;margin-top:40px}
+.help-safety h2,.help-empty h2{font:400 23px/1.4 var(--serif);margin:0 0 10px;color:#ede3d6}
+.help-empty{padding:24px 0 8px}
+.help-page [hidden]{display:none!important}
+.help-page :is(button,summary):focus-visible{outline:2px solid #d5b8a0;outline-offset:4px}
+body[data-view="ajuda"][data-gate="pending"] #main{display:block!important;padding:24px!important}
+body[data-view="ajuda"][data-gate="pending"] .help-page{padding-top:0}
+@media(max-width:760px){.help-page{padding-top:0}.help-intro h1{font-size:32px}.help-layout{display:block}.help-topics{flex-direction:row;flex-wrap:wrap;gap:6px;margin-bottom:24px}.help-topics button{font-size:12px;padding:8px 10px;min-height:44px;border-color:#ede3d62b}.help-page .help-intro{margin-top:16px}.help-search{margin-bottom:20px}.help-group{margin-bottom:30px}.help-question summary{font-size:15px;gap:15px}.help-answer{padding-right:0}.help-safety{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.help-question summary span{transition:none}}

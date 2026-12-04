@@ -1,0 +1,13 @@
+/* MEDCREATE: original supplied lettering, with transparent padding excluded by its SVG viewport. */
+.medcreate-logo{display:block;width:100%;height:auto;object-fit:contain}
+.sidebar .brand{display:block;width:100%;max-width:182px;padding:0;margin:4px auto 40px;line-height:1;letter-spacing:0}
+.header-wordmark .medcreate-logo{width:200px;height:auto}
+.access-logo{display:block;max-width:310px;width:min(310px,80vw);height:auto;margin:0 auto 42px;padding:0;font-size:0;line-height:1}
+.access-logo .medcreate-logo{width:100%;height:auto}
+.dash-feature-brand{width:150px;font-size:0}
+.about-wordmark{display:block;width:min(100%,390px);font-size:0;line-height:1;letter-spacing:0;align-self:center}
+.about-wordmark .medcreate-logo{width:100%;height:auto}
+.about-signoff>div{min-width:0}
+.about-signoff .about-wordmark{position:static;inset:auto;z-index:auto;flex:0 1 320px;width:min(100%,320px);min-width:0;margin:0;padding:0}
+@media(max-width:760px){.shell>header .header-wordmark{width:200px;max-width:calc(100% - 58px);font-size:0;letter-spacing:0}.header-wordmark .medcreate-logo{width:100%;height:auto}.dash-feature-brand{width:135px}.about-wordmark{width:270px;max-width:100%}.sidebar .brand{display:none}}
+@media(max-width:1000px){.about-signoff{display:flex;flex-direction:column;align-items:stretch;gap:28px}.about-signoff .about-wordmark{flex:none;align-self:flex-start;width:min(100%,260px);padding-top:24px;border-top:1px solid #ede3d633}}

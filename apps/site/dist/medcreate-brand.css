@@ -1,0 +1,10 @@
+.medcreate-logo{display:block;width:100%;height:auto;object-fit:contain}
+.site-header .wordmark,.site-footer .wordmark{display:block;width:220px;max-width:100%;font-size:0;letter-spacing:0;line-height:1}
+.composer-tools .composer-logo{display:block;width:150px;flex:0 0 150px;font-size:0;line-height:1;letter-spacing:0}
+.composer-logo .medcreate-logo{width:100%;height:auto}
+@media(max-width:760px){.site-header .wordmark{width:180px}.site-footer .wordmark{width:210px}.composer-tools .composer-logo{width:124px;flex-basis:124px}.composer-tools{gap:12px}}
+@media(max-width:360px){.composer-tools .composer-logo{width:108px;flex-basis:108px}.composer-tools{gap:8px}}
+
+.composer-tools .composer-logo{width:44px;height:44px;flex:0 0 44px;padding:0;line-height:1}
+.composer-logo .medcreate-logo{width:44px;height:44px}
+@media(min-width:761px){.composer-tools .composer-logo{width:34px;height:34px;flex-basis:34px}.composer-logo .medcreate-logo{width:34px;height:34px}}

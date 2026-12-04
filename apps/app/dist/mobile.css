@@ -1,0 +1,35 @@
+/* Touch, keyboard and safe areas shared by mobile web and the installed app. */
+:root{--keyboard-inset:0px}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:100px}
+button,a,input,select,textarea,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid #EDE3D6;outline-offset:3px}
+input,textarea{caret-color:#EDE3D6}
+dialog{overscroll-behavior:contain;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px)}
+@media(pointer:coarse){
+ button,summary,a[role=button]{min-height:44px}
+ button:has(>svg:only-child),button.close,.avatar{min-width:44px;min-height:44px}
+ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important;min-height:44px}
+ input[type=range]{min-height:44px}
+ .tp-stage-button{min-width:44px;min-height:44px}
+}
+@media(max-width:760px){
+ .shell>header{padding-top:env(safe-area-inset-top);min-height:calc(70px + env(safe-area-inset-top))}
+ .sidebar{padding-bottom:env(safe-area-inset-bottom)!important}
+ main{padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important;padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+ .keyboard-open .sidebar{visibility:hidden;pointer-events:none}
+ .keyboard-open main{padding-bottom:24px!important}
+ dialog{scrollbar-width:none;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+ dialog::-webkit-scrollbar{display:none}
+ input,textarea,select{scroll-margin-block:90px}
+}
+.native-app body{overscroll-behavior-y:none}
+.native-android button,.native-android summary{min-height:48px}
+/* Only the active camera surface is transparent; setup and review remain opaque. */
+html.native-camera,html.native-camera body,html.native-camera .shell,html.native-camera #main,
+html.native-camera .tp-page,html.native-camera .tp-layout,html.native-camera .tp-record-panel,
+html.native-camera .tp-stage{background:transparent!important}
+.native-camera .tp-stage>video,.native-camera #tp-placeholder{visibility:hidden}
+.native-camera .tp-record-panel.is-expanded:after{display:none}
+.native-camera .tp-record-panel.is-expanded .tp-stage{position:absolute;inset:0}
+.native-camera .tp-live-actions,.native-camera .tp-camera-actions{background:#13080ad9;border-radius:12px;padding:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

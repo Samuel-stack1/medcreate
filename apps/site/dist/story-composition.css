@@ -1,0 +1,19 @@
+/* Each example is a photograph with one original PNG, given room to breathe. */
+#mobile-story .composer-stage>img{filter:brightness(.82) saturate(.88);object-position:50% 48%}
+#mobile-story .composer-shade{background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 22%,transparent 38%,rgba(14,6,9,.24) 58%,rgba(14,6,9,.52))}
+#mobile-story .placed-sticker{max-width:285px;padding:8px}
+#mobile-story .placed-sticker img{filter:drop-shadow(0 2px 5px rgba(0,0,0,.4))}
+#mobile-story .composer-scene-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){
+ #mobile-story .composer-tip{font-size:9px;bottom:20px;color:rgba(255,255,255,.8)}
+ #mobile-story[data-tray="closed"] .composer-stage{min-height:500px}
+ #mobile-story[data-tray="closed"] .composer-tip{bottom:30px}
+}
+@media(max-height:650px) and (max-width:760px){
+ #mobile-story[data-tray="closed"] .composer-stage{min-height:380px}
+}
+
+.composer-desktop-intro h1, .hero-copy h1, main h2, .closing h2, .type-study > strong {
+  font-family: var(--serif);
+  letter-spacing: -.025em;
+}
