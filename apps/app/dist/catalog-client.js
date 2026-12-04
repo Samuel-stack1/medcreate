@@ -242,7 +242,7 @@ async function refreshCatalog(){
     if(error)throw error;
     if(request!==catalogState.request)return;
     const libraryEpoch=accountLibrary.epoch,libraryRevision=accountLibrary.revision;
-    const library=await loadAccountLibrary(session.user.id);
+    const library=await loadAccountLibrary(session.user.id,!!capabilities.is_admin||!!capabilities.has_access);
     if(request!==catalogState.request||libraryEpoch!==accountLibrary.epoch)return;
     catalogState.admin=!!capabilities.is_admin;catalogState.access=!!capabilities.has_access;catalogState.subscription=capabilities.subscription||null;
     if(!catalogState.admin&&!catalogState.access){

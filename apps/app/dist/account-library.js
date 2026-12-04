@@ -17,7 +17,7 @@ function creationPayload(item){
   const {text,font,color,size,outline,image}=item;
   return {text,font,color,size,outline,image,...(item.design?{design:structuredClone(item.design)}:{})};
 }
-async function loadAccountLibrary(uid){
+async function loadAccountLibrary(uid,allowImport=catalogState.admin||catalogState.access){
   let deviceId;
   try{
     deviceId=localStorage.getItem('studiomed-library-device');
@@ -25,7 +25,7 @@ async function loadAccountLibrary(uid){
       deviceId=crypto.randomUUID();localStorage.setItem('studiomed-library-device',deviceId);
     }
   }catch{deviceId=null;}
-  if(deviceId){
+  if(deviceId&&allowImport){
     const stored=key=>{
       try{return JSON.parse(localStorage.getItem('studiomed-user:'+uid+':'+key)||'null');}catch{return null;}
     };
