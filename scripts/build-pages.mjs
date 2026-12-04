@@ -28,7 +28,7 @@ async function walk(dir){
  }
 }
 await walk(output);
-const csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://lufigftqdgksjvacpllq.supabase.co; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://lufigftqdgksjvacpllq.supabase.co wss://lufigftqdgksjvacpllq.supabase.co; media-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
+const csp="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://lufigftqdgksjvacpllq.supabase.co; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://challenges.cloudflare.com https://lufigftqdgksjvacpllq.supabase.co wss://lufigftqdgksjvacpllq.supabase.co; media-src 'self' blob: data:; worker-src 'self' blob:; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
 await writeFile(join(output,'_headers'),`/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

@@ -62,6 +62,8 @@ function previewSource(value){
 
 function remoteMessage(error){
   const code=error?.code||'',msg=error?.message||'';
+  if(code==='captcha_required')return 'Aguarde a verificação de segurança e confirme, se solicitado.';
+  if(code==='captcha_failed'||code==='captcha_verification_failed')return 'A verificação expirou. Confirme novamente e tente de novo.';
   if(code==='account_rate_limit')return 'Muitas alterações em pouco tempo. Aguarde um minuto e tente novamente.';
   if(msg==='account_quota_exceeded')return 'Você atingiu o limite de armazenamento ou de itens da sua conta. Exclua itens antigos para continuar.';
   if(msg==='active_access_required')return 'Seu acesso não está ativo. Seus itens salvos continuam na sua conta.';
@@ -301,8 +303,8 @@ document.addEventListener('click',async e=>{
     const email=catalogState.user.email;
     b.disabled=true;
     try{
-      const {error}=await catalogClient.auth.resetPasswordForEmail(email,{redirectTo:authRedirect('recovery')});
-      if(catalogState.user?.email===email)toast(error?remoteMessage(error):'Enviamos o link para alterar sua senha.');
+      const sent=await MedCaptcha.recover(email,catalogClient,authRedirect('recovery'));
+      if(sent&&catalogState.user?.email===email)toast('Enviamos o link para alterar sua senha.');
     }finally{b.disabled=false;}
   }
   if(b.dataset.account==='logout'){
@@ -336,7 +338,7 @@ async function deleteCurrentAccount(form){
     const response=await fetch(catalogOrigin+'/functions/v1/delete-account',{
       method:'POST',
       headers:{authorization:'Bearer '+session.access_token,apikey:publishableKey,'Content-Type':'application/json'},
-      body:JSON.stringify({confirm:true,password:form.elements.password.value})
+      body:JSON.stringify({confirm:true,password:form.elements.password.value,captchaToken:MedCaptcha.take(form)})
     });
     const result=await response.json().catch(()=>null);
     if((response.ok&&result?.code==='deleted')||result?.code==='account_missing'){
@@ -359,7 +361,7 @@ async function deleteCurrentAccount(form){
   }catch(error){
     feedback.textContent=error instanceof TypeError?'A conexão caiu. Tente novamente quando voltar.':'Não foi possível concluir. Tente novamente.';
   }finally{
-    form.removeAttribute('aria-busy');submit.disabled=false;cancel.disabled=false;
+    MedCaptcha.reset(form);form.removeAttribute('aria-busy');submit.disabled=false;cancel.disabled=false;
     form.elements.password.value='';
   }
 }
@@ -372,8 +374,8 @@ document.addEventListener('submit',async e=>{
     authFormBusy=true;button.disabled=true;button.setAttribute('aria-busy','true');feedback.textContent='';catalogState.error='';
     try{
       let result;
-      if(mode==='login')result=await catalogClient.auth.signInWithPassword({email,password});
-      if(mode==='recovery')result=await catalogClient.auth.resetPasswordForEmail(email,{redirectTo:authRedirect('recovery')});
+      if(mode==='login')result=await catalogClient.auth.signInWithPassword({email,password,options:{captchaToken:MedCaptcha.take(form)}});
+      if(mode==='recovery')result=await catalogClient.auth.resetPasswordForEmail(email,{redirectTo:authRedirect('recovery'),captchaToken:MedCaptcha.take(form)});
       if(mode==='password')result=await catalogClient.auth.updateUser({password});
       if(mode==='confirm'){
         const token=form.elements.token.value.trim();
@@ -397,7 +399,7 @@ document.addEventListener('submit',async e=>{
       if(mode==='password'){sessionStorage.removeItem(recoveryKey);catalogState.authMode='login';}
       await refreshCatalog();navigate(catalogState.admin?'administrar':'inicio');
     }catch(error){feedback.textContent=remoteMessage(error);}
-    finally{authFormBusy=false;button.disabled=false;button.removeAttribute('aria-busy');}
+    finally{if(['login','recovery'].includes(mode))MedCaptcha.reset(form);authFormBusy=false;button.disabled=false;button.removeAttribute('aria-busy');}
   }
   if(e.target.id==='draft-form'){
     e.preventDefault();const form=e.target,s=stickers.find(x=>x.id===form.dataset.id),button=form.querySelector('[type=submit]'),feedback=form.querySelector('.draft-feedback');

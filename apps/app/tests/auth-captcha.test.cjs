@@ -1,0 +1,20 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+test('captcha tokens are single-use, resettable, expire locally and detached widgets are removed',async()=>{
+ const box={isConnected:true,textContent:''};
+ const form={id:'catalog-auth-form',dataset:{mode:'login'},getClientRects:()=>[1],querySelector:()=>box};
+ let script,options,observer,removed=0,resets=0,time=1000;
+ const window={};
+ const ctx={window,document:{body:{},head:{append:s=>{script=s;}},createElement:()=>({}),querySelectorAll:()=>[form]},Date:{now:()=>time},Map,Promise,queueMicrotask,MutationObserver:class{constructor(fn){observer=fn;}observe(){}}};
+ vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/auth-captcha.js'),'utf8'),ctx);
+ assert.throws(()=>window.MedCaptcha.take(form),e=>e.code==='captcha_required');
+ window.turnstile={render:(_,opts)=>{options=opts;return 'widget';},reset:()=>{resets++;},remove:()=>{removed++;}};
+ script.onload();await new Promise(resolve=>setImmediate(resolve));
+ options.callback('single-use-token');assert.equal(window.MedCaptcha.take(form),'single-use-token');
+ assert.throws(()=>window.MedCaptcha.take(form),e=>e.code==='captcha_required');
+ options.callback('expiring-token');time+=241000;
+ assert.throws(()=>window.MedCaptcha.take(form),e=>e.code==='captcha_required');
+ options.callback('valid-token');window.MedCaptcha.reset(form);assert.equal(resets,1);
+ assert.throws(()=>window.MedCaptcha.take(form),e=>e.code==='captcha_required');
+ form.getClientRects=()=>[];box.isConnected=false;observer();await new Promise(resolve=>setImmediate(resolve));assert.equal(removed,1);
+});

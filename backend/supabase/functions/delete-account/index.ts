@@ -46,7 +46,7 @@ Deno.serve(async (request: Request) => {
     const checked = await fetch(url + "/auth/v1/token?grant_type=password", {
       method: "POST",
       headers: { ...authVersion, apikey: publicKey, "Content-Type": "application/json" },
-      body: JSON.stringify({ email: user.email, password: input.password }),
+      body: JSON.stringify({ email: user.email, password: input.password, gotrue_meta_security: { captcha_token: typeof input.captchaToken === 'string' ? input.captchaToken.slice(0,2048) : '' } }),
     });
     if (checked.status === 429) return reply(429, "try_later");
     if (!checked.ok) {
