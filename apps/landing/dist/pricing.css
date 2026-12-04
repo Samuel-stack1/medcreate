@@ -1,0 +1,7 @@
+/* Launch pricing preserves the established layout and typography. */
+.price b{font:inherit;letter-spacing:inherit}
+.price-before{font-size:14px;line-height:1.6;margin:26px 0 0}
+.price-before:not([hidden])+.price{margin-top:8px}
+.launch-caption{display:block;margin-top:8px}
+.launch-terms{font-size:14px;line-height:1.8;max-width:75ch;margin-top:24px;color:#79575a}
+[data-launch-only][hidden],[data-regular-only][hidden]{display:none!important}
