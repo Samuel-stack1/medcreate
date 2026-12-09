@@ -1,0 +1,18 @@
+#medcreate-release-dialog{box-sizing:border-box;width:min(520px,calc(100% - 32px));max-width:520px;max-height:calc(100svh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto;padding:32px 28px 24px;border:1px solid #ede3d633;border-radius:16px;background:#3b0a10;color:#ede3d6;overflow:auto;overscroll-behavior:contain;text-align:left}
+#medcreate-release-dialog::backdrop{background:#16080bba}
+#medcreate-release-dialog h2{margin:8px 40px 12px 0;font:500 clamp(26px,6vw,34px)/1.12 var(--serif);letter-spacing:-.025em;overflow-wrap:anywhere}
+#medcreate-release-dialog h2:focus{outline:none}
+#medcreate-release-dialog .release-description{margin:0 0 28px;font:400 14px/1.6 var(--sans);color:#d8c4b6}
+#medcreate-release-dialog .release-close{position:absolute;top:14px;right:12px;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:10px;background:none;border:0;border-radius:8px;color:#ede3d6}
+#medcreate-release-dialog .release-close svg{width:22px;height:22px}
+#medcreate-release-dialog .release-entry+.release-entry{margin-top:24px;padding-top:24px;border-top:1px solid #ede3d633}
+#medcreate-release-dialog h3{margin:0 0 7px;font:500 17px/1.4 var(--sans);color:#ede3d6;overflow-wrap:anywhere}
+#medcreate-release-dialog time{display:block;font:400 12px/1.5 var(--sans);color:#d8c4b6}
+#medcreate-release-dialog ul{padding-left:20px;margin:16px 0 0}
+#medcreate-release-dialog li{padding-left:3px;font:400 14px/1.65 var(--sans);overflow-wrap:anywhere}
+#medcreate-release-dialog li+li{margin-top:10px}
+#medcreate-release-dialog .release-actions{margin-top:28px}
+#medcreate-release-dialog .release-actions button{width:100%;min-height:48px;border:0;border-radius:9px;background:#ede3d6;color:#3b0a10;font:600 14px/1.4 var(--sans);padding:13px 16px}
+#medcreate-release-dialog button:focus-visible{outline:2px solid #d5b8a0;outline-offset:3px}
+@media(hover:hover){#medcreate-release-dialog .release-close:hover{background:#ede3d612}#medcreate-release-dialog .release-actions button:hover{background:#fff4e7}}
+@media(max-width:440px){#medcreate-release-dialog{padding:28px 22px 22px}#medcreate-release-dialog .release-description{margin-bottom:24px}}

@@ -1,4 +1,20 @@
-/* Neutral collection covers until the photography is selected. */
+/* Category photography with the original heavy/light title treatment. */
+.collection-cover.collection-cover-photo{background:#3b0a10;border:0;box-shadow:none}
+.collection-cover-photo .collection-open{background:#3b0a10}
+.collection-cover-photo .collection-open img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.91) saturate(.9)}
+.collection-cover-photo .cover-shade{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#16080b12 0%,#16080b08 25%,#16080b6b 54%,#16080bc9 100%)}
+.collection-cover.collection-cover-photo .cover-copy{inset:auto 12px 22%;padding:0;transform:none;display:block;text-align:center;z-index:1;text-shadow:0 2px 8px #16080b66}
+.collection-cover-photo .cover-copy:after{display:none}
+.collection-cover.collection-cover-photo .cover-title{display:block;color:#fff7ed;font-family:var(--sans);font-size:clamp(15px,1.5vw,24px);line-height:1.15;letter-spacing:-.025em;text-shadow:none;hyphens:none;overflow-wrap:normal;word-break:normal}
+.collection-cover-photo .cover-title .title-heavy{display:block;font-size:1em;font-weight:700;line-height:1.15}
+.collection-cover-photo .cover-title .title-light{display:block;font-size:1em;font-weight:300;line-height:1.2;letter-spacing:-.015em;margin-top:2px}
+.collection-cover.collection-cover-photo .cover-title-single{font-size:clamp(14px,1.3vw,22px);font-weight:600}
+.collection-cover-photo .collection-favorite{color:#fff7ed;background:#16080b24;border-color:transparent}
+.collection-cover-photo .collection-favorite.selected{background:#ede3d6;color:#3b0a10}
+.collection-cover-photo .collection-open:focus-visible,.collection-cover-photo .collection-favorite:focus-visible{outline:2px solid #ede3d6;outline-offset:-5px}
+@media(max-width:760px){.collection-cover.collection-cover-photo .cover-copy{inset:auto 9px 22%}.collection-cover.collection-cover-photo .cover-title{font-size:clamp(14px,4vw,21px)}.collection-cover.collection-cover-photo .cover-title-single{font-size:clamp(12px,3.6vw,18px)}}
+@media(hover:hover){.collection-cover-photo:hover .collection-open img{filter:brightness(1) saturate(1);transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.collection-cover-photo .collection-open img{transition:none}.collection-cover-photo:hover .collection-open img{transform:none}}
 .collection-cover.collection-cover-plain{background:#fff;border:1px solid #3b0a1014;box-shadow:none}
 .collection-cover-plain .collection-open{background:#fff}
 .collection-cover-plain .cover-copy{inset:0;transform:none;padding:44px 16px 24px;display:flex;align-items:center;justify-content:center;text-align:center}

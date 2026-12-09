@@ -1,5 +1,6 @@
 import {cp,mkdir,readFile,readdir,writeFile,stat} from 'node:fs/promises';
 import {resolve,join,relative} from 'node:path';
+import {createHash} from 'node:crypto';
 
 const target=process.argv[2];
 if(!['app','landing','site'].includes(target))throw new Error('Use: node scripts/build-pages.mjs app|landing|site');
@@ -28,6 +29,12 @@ async function walk(dir){
  }
 }
 await walk(output);
+if(target==='app'){
+ const notes=await readFile(join(source,'release-notes.js'),'utf8');
+ const version=createHash('sha256').update(notes).digest('hex').slice(0,12);
+ const html=await readFile(join(output,'index.html'),'utf8');
+ await writeFile(join(output,'index.html'),html.replace(/release-notes\.js\?v=[^"]+/,'release-notes.js?v='+version));
+}
 const csp="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://lufigftqdgksjvacpllq.supabase.co; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://challenges.cloudflare.com https://lufigftqdgksjvacpllq.supabase.co wss://lufigftqdgksjvacpllq.supabase.co; media-src 'self' blob: data:; worker-src 'self' blob:; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
 await writeFile(join(output,'_headers'),`/*
   X-Content-Type-Options: nosniff
