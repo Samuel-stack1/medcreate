@@ -1,6 +1,6 @@
 /* Display prices only. Hubla remains authoritative for charges and coupons. */
 (() => {
- const launchEndsAt=Date.parse('2026-12-09T00:00:00-03:00');
+ const launchEndsAt=Date.parse('2026-12-09T23:59:00-03:00');
  function get(now=Date.now()){
   const launch=now<launchEndsAt;
   return Object.freeze({launch,monthly:launch?50:70,annually:launch?150:190});
