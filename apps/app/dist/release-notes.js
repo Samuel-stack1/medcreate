@@ -2,6 +2,16 @@
    Internal/backend-only work must not create a release announcement. Newest first. */
 window.MedcreateReleases=[
   {
+    id:'2026-12-14.1',
+    date:'2026-12-14',
+    audience:'subscribers',
+    title:'Acesso e itens salvos',
+    changes:[
+      'Suas criações, projetos, favoritos e fotos não têm mais cotas acumuladas por conta.',
+      'A sincronização dos itens deste aparelho não bloqueia mais sua entrada no app.'
+    ]
+  },
+  {
     id:'2026-12-09.2',
     date:'2026-12-09',
     audience:'subscribers',

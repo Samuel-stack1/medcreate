@@ -65,7 +65,7 @@ function remoteMessage(error){
   if(code==='captcha_required')return 'Aguarde a verificação de segurança e confirme, se solicitado.';
   if(code==='captcha_failed'||code==='captcha_verification_failed')return 'A verificação expirou. Confirme novamente e tente de novo.';
   if(code==='account_rate_limit')return 'Muitas alterações em pouco tempo. Aguarde um minuto e tente novamente.';
-  if(msg==='account_quota_exceeded')return 'Você atingiu o limite de armazenamento ou de itens da sua conta. Exclua itens antigos para continuar.';
+  if(msg==='account_quota_exceeded')return 'Não foi possível sincronizar os itens da conta. Seus itens continuam salvos. Tente novamente.';
   if(msg==='active_access_required')return 'Seu acesso não está ativo. Seus itens salvos continuam na sua conta.';
   if(code==='invalid_credentials'||/invalid login credentials/i.test(msg))return 'E-mail ou senha incorretos.';
   if(code==='email_not_confirmed'||/email not confirmed/i.test(msg))return 'Confirme seu e-mail antes de entrar. Você pode usar o link recebido abaixo.';
@@ -290,7 +290,7 @@ async function refreshCatalog(){
       return {...s,source_filename:filenames.get(s.id)||'',remote:true,sortKey:ss.data.length-i,previewUrl,categoryIds:memberIds,categories:cats.map(c=>c.title),cat:cats[0]?.title||'MEDCREATE',tag:i<12?'Novidades':''};
     }));
     if(request!==catalogState.request)return;
-    if(libraryRevision===accountLibrary.revision)applyAccountLibrary(session.user.id,library);stickers.splice(0,stickers.length,...remote);favorites=fs.data.map(f=>f.sticker_id);catalogState.loading=false;render(page);
+    if(libraryRevision===accountLibrary.revision)applyAccountLibrary(session.user.id,library);stickers.splice(0,stickers.length,...remote);favorites=fs.data.map(f=>f.sticker_id);catalogState.loading=false;render(page);if(library.importWarning)toast(library.importWarning,10000);
   }catch(error){if(request!==catalogState.request)return;catalogState.loading=false;catalogState.error=remoteMessage(error);catalogState.unavailable=true;const user=catalogState.user;clearAccount();catalogState.user=user;render(page);}
 }
 function adminPage(){return `<section class="catalog-admin"><div class="admin-header"><div><h1>Catálogo do studio<span>.</span></h1><p>Confira cada arte. Organize do seu jeito.</p></div><button class="secondary" data-catalog-retry>Atualizar catálogo</button></div><div class="admin-batch"><div><strong>Artes do catálogo</strong><span>${catalogState.rows.length} artes únicas · ${catalogState.rows.filter(s=>s.status==='draft').length} rascunhos</span></div><p>Visível somente para a administração. Salvar uma edição não publica o sticker.</p></div><div class="admin-filters"><label class="admin-search">${icon('search')}<input id="admin-search" type="search" placeholder="Buscar nome, palavra ou arquivo" aria-label="Buscar no lote"></label><select id="admin-category" aria-label="Filtrar categoria"><option value="">Todas as categorias</option>${catalogState.collections.map(c=>`<option value="${safe(c.id)}">${safe(c.title)}</option>`).join('')}</select></div><p id="admin-count" aria-live="polite"></p><div class="admin-grid" id="admin-grid"></div></section>`;}

@@ -13,15 +13,9 @@ insert into private.catalog_access(user_id,expires_at) values(auth.uid(),now()+i
 delete from public.account_imports where user_id=auth.uid();
 set local role authenticated;
 do $$begin
- for i in 1..20 loop
+ for i in 1..25 loop
  insert into public.account_imports(user_id,device_id) values(auth.uid(),gen_random_uuid());
  end loop;
- begin
- insert into public.account_imports(user_id,device_id) values(auth.uid(),gen_random_uuid());
- raise exception 'QA failed: quota did not reject';
- exception when raise_exception then
- if sqlerrm<>'account_quota_exceeded' then raise;end if;
- end;
  -- Updating an existing profile uses the same quota guard, but must remain allowed.
  insert into public.account_profiles(user_id,name) values(auth.uid(),'security-qa') on conflict(user_id) do update set name=excluded.name;
  insert into public.account_profiles(user_id,name) values(auth.uid(),'security-qa-2') on conflict(user_id) do update set name=excluded.name;
@@ -36,4 +30,4 @@ do $$begin
  exception when sqlstate 'PGRST' then null;end;
 end $$;
 reset role;
-select 'inactive access denied, quota enforced, upsert preserved, rate limit enforced' as security_qa;
+select 'inactive access denied, no cumulative quota, upsert preserved, rate limit enforced' as security_qa;

@@ -1,7 +1,7 @@
 
-const accountLibrary={epoch:0,revision:0,busy:new Set(),loaded:false};
+const accountLibrary={epoch:0,revision:0,busy:new Set(),loaded:false,importWarning:''};
 function cacheLibrary(){
-  if(!localAccountId)return;
+  if(!localAccountId||accountLibrary.importWarning)return;
   for(const [key,value] of [['profile',profile],['creations',creations],['collection-favorites',collectionFavorites]]){
     try{localStorage.setItem('studiomed-user:'+localAccountId+':'+key,JSON.stringify(value));}catch{}
   }
@@ -18,7 +18,7 @@ function creationPayload(item){
   return {text,font,color,size,outline,image,...(item.design?{design:structuredClone(item.design)}:{})};
 }
 async function loadAccountLibrary(uid,allowImport=catalogState.admin||catalogState.access){
-  let deviceId;
+  let deviceId,importWarning='';
   try{
     deviceId=localStorage.getItem('studiomed-library-device');
     if(!/^[a-f0-9-]{36}$/i.test(deviceId||'')){
@@ -26,6 +26,7 @@ async function loadAccountLibrary(uid,allowImport=catalogState.admin||catalogSta
     }
   }catch{deviceId=null;}
   if(deviceId&&allowImport){
+    try{
     const stored=key=>{
       try{return JSON.parse(localStorage.getItem('studiomed-user:'+uid+':'+key)||'null');}catch{return null;}
     };
@@ -38,6 +39,9 @@ async function loadAccountLibrary(uid,allowImport=catalogState.admin||catalogSta
       p_favorites:Array.isArray(oldFavorites)?oldFavorites.filter(c=>typeof c==='string'&&/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c)&&c.length<=100):[]
     });
     if(error)throw error;
+    }catch{
+      importWarning='Sua conta abriu, mas os itens deste aparelho não foram sincronizados. Eles continuam salvos aqui. Tente novamente mais tarde.';
+    }
   }
   const [p,f]=await Promise.all([
     catalogClient.from('account_profiles').select('name,specialty,instagram,city,bio,avatar_image').eq('user_id',uid).maybeSingle(),
@@ -55,12 +59,12 @@ async function loadAccountLibrary(uid,allowImport=catalogState.admin||catalogSta
     }
     if(data.length<100)break;
   }
-  return {profile:p.data||{name:'',specialty:''},creations:items,favorites:f.data.map(row=>row.slug)};
+  return {profile:p.data||{name:'',specialty:''},creations:items,favorites:f.data.map(row=>row.slug),importWarning};
 }
 function applyAccountLibrary(uid,data){
   switchLocalAccount(uid);
   profile=data.profile;creations=data.creations;collectionFavorites=data.favorites;
-  accountLibrary.loaded=true;cacheLibrary();syncProfileChrome();
+  accountLibrary.loaded=true;accountLibrary.importWarning=data.importWarning||'';cacheLibrary();syncProfileChrome();
 }
 async function accountMutation(key,button,write,commit,message){
   const uid=catalogState.user?.id,epoch=accountLibrary.epoch;
